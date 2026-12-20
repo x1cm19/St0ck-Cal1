@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة أرباح الأسهم</title>
+<meta name="claude:search" content="حاسبة أرباح أسهم بالعربي: تكتب عدد الأسهم ومتوسط سعر الشراء وسعر السهم بعد الارتفاع، فتظهر الأرباح والتكلفة مع الربح بالريال السعودي والدولار. فيها قسم للبيع على دفعات يحسب الربح المحقق والمبلغ الراجع والأسهم الباقية وربح كل دفعة. تصميم داكن كحلي ببطاقات وأزرق وأخضر. Stock profit calculator, partial sell, take-profit planner, USD to SAR.">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="أرباح الأسهم">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg-main:#090d16;--bg-card:#111827;--bg-card-alt:#161f32;--bg-input:#0b1120;--border:#1f2937;--border-focus:#3b82f6;--text-primary:#f8fafc;--text-secondary:#94a3b8;--text-muted:#64748b;--accent:#3b82f6;--accent-soft:rgba(59,130,246,.14);--green:#10b981;--green-soft:rgba(16,185,129,.14);--green-border:rgba(16,185,129,.35);--red:#ef4444;--red-soft:rgba(239,68,68,.14);--red-border:rgba(239,68,68,.35);--radius-lg:16px;--radius-md:12px;--radius-sm:8px;--shadow:0 20px 45px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg-main)}
+body{font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg-main) radial-gradient(circle at top right,#131c31 0%,var(--bg-main) 55%) no-repeat;color:var(--text-primary);min-height:100vh;line-height:1.6;padding:24px 16px 48px;overflow-x:clip}
+.container{max-width:1180px;margin:0 auto}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+button,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow)}
+.card-title{font-size:1.05rem;font-weight:700;margin-bottom:18px}
+.val-green{color:var(--green)}.val-red{color:var(--red)}
+@media (max-width:560px){body{padding:16px 12px 36px}.card{padding:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<style>
+.header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#10b981);display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,99,235,.3);flex-shrink:0}
+.brand h1{font-size:1.45rem;font-weight:700;letter-spacing:-.01em}
+.brand p{color:var(--text-secondary);font-size:.9rem}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rate-pill{background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary);padding:8px 14px;border-radius:999px;font-size:.85rem;display:inline-flex;align-items:center;gap:8px}
+.rate-pill strong{color:var(--text-primary);direction:ltr;font-variant-numeric:tabular-nums}
+.btn-ghost{background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary);padding:8px 14px;min-height:40px;border-radius:var(--radius-sm);font-size:.85rem;font-weight:500;transition:all .2s ease}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text-primary);background:var(--bg-card-alt)}
+.msg{font-size:.85rem;font-weight:600;color:var(--green)}
+</style>
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+    <div>
+      <h1>حاسبة أرباح الأسهم</h1>
+      <p>احسب أرباحك والتكلفة مع الربح بالريال والدولار، وخطط للبيع على دفعات</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="rate-pill"><span>سعر الصرف الثابت:</span><strong>$1 = 3.75 SAR</strong></div>
+    <button type="button" class="btn-ghost" id="btnSample">تعبئة مثال</button>
+    <button type="button" class="btn-ghost" id="copy">نسخ النتائج</button>
+    <button type="button" class="btn-ghost" id="reset">تصفير الحقول</button>
+    <span class="msg" id="msg" aria-live="polite"></span>
+  </div>
+</header>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.form-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap input{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);color:var(--text-primary);font-family:inherit;font-size:1.05rem;font-weight:600;padding:12px 14px 12px 58px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;transition:border-color .2s ease,box-shadow .2s ease;outline:none;-webkit-appearance:none;appearance:none}
+.input-wrap input::placeholder{color:var(--text-muted);font-weight:400}
+.input-wrap input:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.input-unit{position:absolute;left:12px;color:var(--text-muted);font-size:.82rem;font-weight:600;pointer-events:none;background:rgba(255,255,255,.04);padding:3px 8px;border-radius:6px}
+.sub-hint{font-size:.78rem;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:18px}
+.sub-hint .n{color:var(--text-secondary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg-input);border:1px solid var(--border);color:var(--text-secondary);min-height:40px;padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600;transition:all .2s ease}
+.chip:hover{border-color:var(--accent);color:var(--text-primary);background:var(--accent-soft)}
+.sample{font-size:.78rem;color:var(--text-muted);margin-top:16px}
+@media (max-width:560px){.form-row-2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="layout">
+  <section class="card" aria-label="بيانات السهم">
+    <div class="card-title">1. بيانات السهم</div>
+    <div class="form-grid">
+      <div class="form-row-2">
+        <div class="field">
+          <label for="shares">عدد الأسهم التي أملكها</label>
+          <div class="input-wrap"><input id="shares" inputmode="decimal" autocomplete="off" placeholder="0" value="100"><span class="input-unit">سهم</span></div>
+        </div>
+        <div class="field">
+          <label for="avg">متوسط سعر شرائي للسهم</label>
+          <div class="input-wrap"><input id="avg" inputmode="decimal" autocomplete="off" placeholder="0.00" value="48.50"><span class="input-unit">USD</span></div>
+          <div class="sub-hint"><span>بالريال:</span><span class="n" id="hAvg"></span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="after">سعر السهم بعد الارتفاع</label>
+        <div class="input-wrap"><input id="after" inputmode="decimal" autocomplete="off" placeholder="0.00" value="62"><span class="input-unit">USD</span></div>
+        <div class="sub-hint"><span>بالريال:</span><span class="n" id="hAfter"></span></div>
+      </div>
+      <div class="field">
+        <span class="flabel">نسبة ارتفاع سريعة من متوسط الشراء</span>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" data-p="5"><span class="n">+5%</span></button>
+          <button type="button" class="chip" data-p="10"><span class="n">+10%</span></button>
+          <button type="button" class="chip" data-p="20"><span class="n">+20%</span></button>
+          <button type="button" class="chip" data-p="50"><span class="n">+50%</span></button>
+          <button type="button" class="chip" data-p="100"><span class="n">+100%</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="sample" id="sample">الأرقام الحالية مثال، اكتب أرقامك مكانها.</p>
+  </section>
+
+  <style>
+  .hero{background:linear-gradient(145deg,var(--bg-card-alt),#0f172a);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px;margin-bottom:18px;transition:border-color .25s ease,background .25s ease}
+  .hero.up{border-color:var(--green-border);background:linear-gradient(145deg,rgba(16,185,129,.09),#0f172a 75%)}
+  .hero.down{border-color:var(--red-border);background:linear-gradient(145deg,rgba(239,68,68,.09),#0f172a 75%)}
+  .hero-label{font-size:.85rem;color:var(--text-secondary);margin-bottom:2px}
+  .hero-sar{font-size:clamp(1.9rem,5vw,2.5rem);font-weight:700;line-height:1.2}
+  .hero.up .hero-sar{color:var(--green)}.hero.down .hero-sar{color:var(--red)}
+  .hero-usd{display:block;width:fit-content;font-size:1rem;color:var(--text-secondary);margin-top:2px}
+  .split{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06);margin-top:16px}
+  .split i{display:block;height:100%;transition:width .25s ease}
+  .split-legend{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-secondary);margin-top:6px}
+  .metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .metric-card{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px}
+  .metric-card.highlight{border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.06)}
+  .metric-label{font-size:.8rem;color:var(--text-secondary);margin-bottom:6px}
+  .metric-primary{display:block;width:fit-content;font-size:1.25rem;font-weight:700;color:var(--text-primary)}
+  .metric-secondary{display:block;width:fit-content;font-size:.84rem;color:var(--text-secondary);margin-top:4px}
+  .metric-tag{font-size:.76rem;color:var(--text-muted);margin-top:4px}
+  @media (max-width:560px){.metrics-grid{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <section class="card" aria-label="النتائج الفورية">
+    <div class="card-title">2. النتائج الفورية (تتحدث تلقائياً)</div>
+    <div class="hero up" id="gain" aria-live="polite">
+      <div class="hero-label" id="gLbl">الأرباح</div>
+      <span class="hero-sar n" id="gSar"></span>
+      <span class="hero-usd n" id="gUsd"></span>
+      <div class="split" aria-hidden="true"><i id="b1" style="background:var(--accent)"></i><i id="b2"></i></div>
+      <div class="split-legend"><span id="l1">التكلفة</span><span id="l2">الربح</span></div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">التكلفة (رأس مالك)</div>
+        <span class="metric-primary n" id="cSar"></span>
+        <span class="metric-secondary n" id="cUsd"></span>
+      </div>
+      <div class="metric-card highlight">
+        <div class="metric-label" id="tLbl">التكلفة مع الربح</div>
+        <span class="metric-primary n" id="tSar"></span>
+        <span class="metric-secondary n" id="tUsd"></span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" id="perLbl">ربح السهم الواحد</div>
+        <span class="metric-primary n" id="gPerS"></span>
+        <span class="metric-secondary n" id="gPerU"></span>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" id="pLbl">نسبة الارتفاع</div>
+        <span class="metric-primary n" id="gPct"></span>
+        <div class="metric-tag">مقارنة بمتوسط سعر الشراء</div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .sell{grid-column:1/-1}
+  .lead{color:var(--text-secondary);font-size:.9rem;margin:-8px 0 18px;max-width:70ch}
+  .sell-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}
+  @media (max-width:920px){.sell-grid{grid-template-columns:minmax(0,1fr)}}
+  .mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--bg-input);border:1px solid var(--border);padding:5px;border-radius:var(--radius-md)}
+  .mode-btn{border:none;background:transparent;color:var(--text-secondary);font-size:.84rem;font-weight:600;padding:10px;min-height:42px;border-radius:var(--radius-sm);transition:all .2s ease}
+  .mode-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.35)}
+  .bt{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;margin-top:12px}
+  .bt .input-wrap input{background:var(--bg-card)}
+  .bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .bh b{font-size:.95rem}
+  .rm{background:none;border:none;color:var(--red);font-size:.8rem;font-weight:600;min-height:36px;padding:2px 10px;border-radius:6px}
+  .rm:hover{background:var(--red-soft)}
+  .bt .chips{margin-top:10px}
+  .bt .chip{background:var(--bg-card);min-height:36px;padding:4px 12px;font-size:.8rem}
+  .bo{font-size:.8rem;color:var(--text-muted);margin-top:10px}
+  .bo .n{color:var(--text-secondary)}
+  .warn{color:var(--red);font-size:.85rem;font-weight:600;margin-top:12px}
+  .btn-add{width:100%;margin-top:12px;min-height:46px;background:transparent;border:1px dashed var(--border);border-radius:var(--radius-md);color:var(--accent);font-size:.9rem;font-weight:600;transition:all .2s ease}
+  .btn-add:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .btn-add:disabled{opacity:.4;cursor:default}
+  .dist{margin-top:18px}
+  .dist .flabel{display:block;margin-bottom:7px}
+  .sbar{display:flex;height:34px;border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-input);border:1px solid var(--border)}
+  .sbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.76rem;font-weight:700;white-space:nowrap;overflow:hidden;border-inline-start:2px solid var(--bg-card)}
+  .sbar i:first-child{border-inline-start:0}
+  .rec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;font-size:.85rem;color:var(--text-secondary)}
+  .rec strong{color:var(--text-primary);font-size:1rem}
+  .pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:8px}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#10b981);transition:width .25s ease}
+  .rec-hint{font-size:.8rem;color:var(--text-secondary);margin-top:8px}
+  .breakdown-box{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;margin-top:18px}
+  .breakdown-header{padding:12px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);font-size:.86rem;font-weight:600;color:var(--text-secondary)}
+  .breakdown-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;padding:11px 16px;font-size:.86rem;border-bottom:1px solid rgba(31,41,55,.6);align-items:center}
+  .breakdown-row:last-child{border-bottom:none}
+  .breakdown-row.head{font-size:.78rem;color:var(--text-muted);padding-block:8px}
+  .val-cell{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){.breakdown-row{grid-template-columns:1.1fr 1fr 1fr;font-size:.78rem;padding:10px 12px}}
+  </style>
+  <section class="card sell" aria-label="البيع على دفعات">
+    <div class="card-title">3. البيع على دفعات</div>
+    <p class="lead">حدد كم تبيع في كل دفعة وبأي سعر، وشوف الربح اللي يدخل جيبك والأسهم اللي تبقى معك تنتظر صعود أكثر. إذا تركت سعر البيع فاضي، ينحسب على سعر السهم بعد الارتفاع.</p>
+    <div class="sell-grid">
+      <div>
+        <div class="mode-switch" role="group" aria-label="طريقة إدخال الكمية">
+          <button type="button" class="mode-btn active" id="mPct" aria-pressed="true">نسبة من أسهمي (%)</button>
+          <button type="button" class="mode-btn" id="mSh" aria-pressed="false">عدد أسهم</button>
+        </div>
+        <div id="batches"></div>
+        <p class="warn" id="warn" hidden>مجموع الكميات أكثر من عدد أسهمك.</p>
+        <button type="button" class="btn-add" id="add">+ إضافة دفعة</button>
+        <div class="dist">
+          <span class="flabel">توزيع أسهمك</span>
+          <div class="sbar" id="sbar" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero up" id="sr" aria-live="polite">
+          <div class="hero-label" id="rLbl">الربح المحقق من البيع</div>
+          <span class="hero-sar n" id="rSar"></span>
+          <span class="hero-usd n" id="rUsd"></span>
+          <div class="rec"><span>رجع لك من رأس مالك</span><strong class="n" id="rec"></strong></div>
+          <div class="pbar" aria-hidden="true"><i id="recBar"></i></div>
+          <p class="rec-hint" id="recHint"></p>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">المبلغ اللي يرجع لك</div>
+            <span class="metric-primary n" id="vSar"></span>
+            <span class="metric-secondary n" id="vUsd"></span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">الأسهم الباقية</div>
+            <span class="metric-primary"><span class="n" id="remSh"></span> سهم</span>
+            <div class="metric-tag" id="remOf"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">قيمة الباقي بسعر اليوم</div>
+            <span class="metric-primary n" id="remSar"></span>
+            <span class="metric-secondary n" id="remUsd"></span>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label" id="ugLbl">ربح الباقي لو بعته اليوم</div>
+            <span class="metric-primary n" id="ugSar"></span>
+            <span class="metric-secondary n" id="ugUsd"></span>
+          </div>
+        </div>
+        <div class="breakdown-box">
+          <div class="breakdown-header">ربح كل دفعة بالعملتين (الدولار والريال السعودي)</div>
+          <div class="breakdown-row head"><span>الدفعة</span><span class="val-cell">بالدولار</span><span class="val-cell">بالريال</span></div>
+          <div id="bdRows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.note{font-size:.78rem;color:var(--text-muted);margin-top:16px}
+</style>
+<p class="note">الحساب تقريبي ولا يشمل عمولة الوسيط أو الضرائب. الأسعار بالدولار، والتحويل للريال على سعر ثابت 3.75.</p>
+
+</div>
+
+<script>
+{
+  const R = 3.75, KEY = "stockProfit.v2", OLD = "stockProfit.v1", MAX = 8;
+  const SAMPLE = { shares: "100", avg: "48.50", after: "62", mode: "pct", batches: [{ q: "20", p: "" }, { q: "30", p: "70" }] };
+  const $ = (id) => document.getElementById(id);
+  const shares = $("shares"), avg = $("avg"), after = $("after"), box = $("batches");
+  let st = null, last = {};
+
+  const toLatin = (s) => String(s ?? "")
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  const clean = (s) => {
+    s = toLatin(s);
+    if (s.includes(".") && s.includes(",")) s = s.replace(/,/g, "");
+    s = s.replace(/[٫,،]/g, ".").replace(/[^0-9.]/g, "");
+    const i = s.indexOf(".");
+    return i === -1 ? s : s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "");
+  };
+  const num = (s) => { const v = parseFloat(clean(s)); return Number.isFinite(v) ? v : 0; };
+  const trim4 = (v) => String(+v.toFixed(4));
+
+  const fmt = (v, max = 2) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: max });
+  const fsh = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  const sign = (v, plus) => (v < -1e-9 ? "-" : plus && v > 1e-9 ? "+" : "");
+  const usd = (v, plus, max) => `${sign(v, plus)}$${fmt(v, max)}`;
+  const sar = (v, plus, max) => `${sign(v, plus)}${fmt(v, max)} ر.س`;
+  const tone = (els, v) => els.forEach((el) => {
+    el.classList.toggle("val-green", v > 1e-9);
+    el.classList.toggle("val-red", v < -1e-9);
+  });
+  const line = (el, parts) => el.replaceChildren(...parts.map((x) => {
+    if (typeof x === "string") return document.createTextNode(x);
+    const s = document.createElement("span"); s.className = "n"; s.textContent = x[0]; return s;
+  }));
+
+  function normalize(s) {
+    const str = (v) => (v == null ? "" : String(v));
+    const b = Array.isArray(s.batches) ? s.batches.slice(0, MAX).map((x) => ({ q: str(x && x.q), p: str(x && x.p) })) : [];
+    return { shares: str(s.shares), avg: str(s.avg), after: str(s.after), mode: s.mode === "sh" ? "sh" : "pct", batches: b.length ? b : [{ q: "", p: "" }] };
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    window.claude?.hot?.snapshot?.(() => ({ st }));
+  }
+
+  const hideSample = () => { $("sample").hidden = true; };
+
+  function renderBatches() {
+    const pct = st.mode === "pct", n = st.batches.length;
+    box.innerHTML = st.batches.map((b, i) => `
+      <div class="bt" data-i="${i}">
+        <div class="bh"><b>الدفعة ${i + 1}</b>${n > 1 ? `<button type="button" class="rm" data-act="rm">حذف</button>` : ""}</div>
+        <div class="form-row-2">
+          <div class="field"><label for="q${i}">${pct ? "نسبة البيع من أسهمك" : "عدد الأسهم للبيع"}</label>
+            <div class="input-wrap"><input id="q${i}" data-k="q" inputmode="decimal" autocomplete="off" placeholder="0"><span class="input-unit">${pct ? "%" : "سهم"}</span></div></div>
+          <div class="field"><label for="p${i}">سعر البيع</label>
+            <div class="input-wrap"><input id="p${i}" data-k="p" inputmode="decimal" autocomplete="off"><span class="input-unit">USD</span></div></div>
+        </div>
+        <div class="chips">
+          <button type="button" class="chip" data-act="pct" data-v="20"><span class="n">20%</span></button>
+          <button type="button" class="chip" data-act="pct" data-v="25"><span class="n">25%</span></button>
+          <button type="button" class="chip" data-act="pct" data-v="50"><span class="n">50%</span></button>
+          <button type="button" class="chip" data-act="rest">الباقي كله</button>
+        </div>
+        <p class="bo" id="o${i}"></p>
+      </div>`).join("");
+    st.batches.forEach((b, i) => { $(`q${i}`).value = b.q; $(`p${i}`).value = b.p; });
+    $("add").disabled = n >= MAX;
+    $("mPct").classList.toggle("active", pct);
+    $("mSh").classList.toggle("active", !pct);
+    $("mPct").setAttribute("aria-pressed", String(pct));
+    $("mSh").setAttribute("aria-pressed", String(!pct));
+  }
+
+  const batchShares = (b, S) => (st.mode === "pct" ? S * num(b.q) / 100 : num(b.q));
+
+  function calc() {
+    const S = num(st.shares), A = num(st.avg), P = num(st.after);
+    $("hAvg").textContent = sar(A * R, false, 4);
+    $("hAfter").textContent = sar(P * R, false, 4);
+
+    const cost = S * A, value = S * P, g = value - cost, loss = g < -1e-9;
+    $("gain").classList.toggle("up", !loss);
+    $("gain").classList.toggle("down", loss);
+    $("gLbl").textContent = loss ? "الخسارة" : "الأرباح";
+    $("gSar").textContent = sar(g * R, true);
+    $("gUsd").textContent = usd(g, true);
+    $("cSar").textContent = sar(cost * R);
+    $("cUsd").textContent = usd(cost);
+    $("tLbl").textContent = loss ? "القيمة بعد الخسارة" : "التكلفة مع الربح";
+    $("tSar").textContent = sar(value * R);
+    $("tUsd").textContent = usd(value);
+    $("perLbl").textContent = loss ? "خسارة السهم الواحد" : "ربح السهم الواحد";
+    $("gPerS").textContent = sar((P - A) * R, true, 4);
+    $("gPerU").textContent = usd(P - A, true, 4);
+    tone([$("gPerS")], P - A);
+    $("pLbl").textContent = loss ? "نسبة الانخفاض" : "نسبة الارتفاع";
+    $("gPct").textContent = A > 0 && P > 0 ? `${sign(P - A, true)}${Math.abs((P - A) / A * 100).toFixed(2)}%` : "—";
+    tone([$("gPct")], A > 0 && P > 0 ? P - A : 0);
+
+    let w1 = 0, w2 = 0;
+    if (loss) { w1 = value / cost; w2 = -g / cost; } else if (value > 0) { w1 = cost / value; w2 = g / value; }
+    $("b1").style.width = `${w1 * 100}%`;
+    $("b2").style.width = `${w2 * 100}%`;
+    $("b2").style.background = loss ? "var(--red)" : "var(--green)";
+    $("l1").textContent = loss ? "المتبقي" : "التكلفة";
+    $("l2").textContent = loss ? "الخسارة" : "الربح";
+
+    // البيع على دفعات
+    let sold = 0, real = 0, back = 0;
+    const rows = [];
+    st.batches.forEach((b, i) => {
+      const sh = batchShares(b, S);
+      const price = b.p.trim() !== "" ? num(b.p) : P;
+      const pr = sh * (price - A);
+      sold += sh; real += pr; back += sh * price;
+      rows.push({ i, sh, pr });
+      const pi = $(`p${i}`);
+      if (pi) pi.placeholder = st.after ? clean(st.after) : "0.00";
+      const o = $(`o${i}`);
+      if (o) line(o, [[fsh(sh)], " سهم بسعر ", [usd(price, false, 4)]]);
+    });
+    const rem = Math.max(0, S - sold);
+    $("warn").hidden = !(sold > S + 1e-9);
+
+    const neg = real < -1e-9;
+    $("sr").classList.toggle("up", !neg);
+    $("sr").classList.toggle("down", neg);
+    $("rLbl").textContent = neg ? "الخسارة المحققة من البيع" : "الربح المحقق من البيع";
+    $("rSar").textContent = sar(real * R, true);
+    $("rUsd").textContent = usd(real, true);
+    $("vSar").textContent = sar(back * R);
+    $("vUsd").textContent = usd(back);
+
+    const rec = cost > 0 ? back / cost * 100 : 0;
+    $("rec").textContent = cost > 0 ? `${rec.toFixed(1)}%` : "—";
+    $("recBar").style.width = `${Math.min(100, rec)}%`;
+    const hint = $("recHint");
+    if (cost <= 0) hint.textContent = "";
+    else if (back >= cost - 1e-9) hint.textContent = "رجع لك رأس مالك كامل، والأسهم الباقية كلها ربح.";
+    else if (P > 0 && (cost - back) / P <= rem + 1e-9) line(hint, ["تحتاج تبيع ", [fsh(+((cost - back) / P).toFixed(4))], " سهم زيادة بسعر ", [usd(P, false, 4)], " عشان يرجع رأس مالك كامل."]);
+    else hint.textContent = "حتى لو بعت الباقي بسعر اليوم ما يرجع رأس مالك كامل.";
+
+    $("remSh").textContent = fsh(+rem.toFixed(4));
+    $("remOf").textContent = `من أصل ${fsh(S)} سهم`;
+    $("remSar").textContent = sar(rem * P * R);
+    $("remUsd").textContent = usd(rem * P);
+    const ug = rem * (P - A);
+    $("ugLbl").textContent = ug < -1e-9 ? "خسارة الباقي لو بعته اليوم" : "ربح الباقي لو بعته اليوم";
+    $("ugSar").textContent = sar(ug * R, true);
+    $("ugUsd").textContent = usd(ug, true);
+    tone([$("ugSar")], ug);
+
+    $("bdRows").innerHTML = rows.map((x) => {
+      const c = x.pr > 1e-9 ? "val-green" : x.pr < -1e-9 ? "val-red" : "";
+      return `<div class="breakdown-row"><span>الدفعة ${x.i + 1} · <span class="n">${fsh(+x.sh.toFixed(4))}</span> سهم</span><span class="val-cell ${c}">${usd(x.pr, true)}</span><span class="val-cell ${c}">${sar(x.pr * R, true)}</span></div>`;
+    }).join("");
+
+    const base = Math.max(S, sold);
+    const parts = rows.filter((x) => x.sh > 0).map((x) => ({ w: x.sh / base, t: `دفعة ${x.i + 1}`, c: x.i % 2 ? "background:#6ee7b7;color:#052e22" : "background:#10b981;color:#052e22" }));
+    if (rem > 0) parts.push({ w: rem / base, t: "الباقي", c: "background:#1e3a8a;color:#dbeafe" });
+    $("sbar").innerHTML = base > 0 ? parts.map((x) => `<i style="flex:${x.w.toFixed(5)} 1 0;${x.c}">${x.w >= 0.14 ? x.t : ""}</i>`).join("") : "";
+
+    last = { S, A, P, g, value, loss, real, back, rem, rec, cost };
+    save();
+  }
+
+  function load(s, sample) {
+    st = normalize(s);
+    shares.value = st.shares; avg.value = st.avg; after.value = st.after;
+    $("sample").hidden = !sample;
+    renderBatches();
+    calc();
+  }
+
+  function start(data) {
+    let s = data && data.st, sample = false;
+    if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} }
+    if (!s) { try { const o = JSON.parse(localStorage.getItem(OLD) || "null"); if (o && typeof o === "object") s = { ...o, mode: "pct", batches: [{ q: "20", p: "" }] }; } catch (e) {} }
+    if (!s || typeof s !== "object") { s = JSON.parse(JSON.stringify(SAMPLE)); sample = true; }
+    load(s, sample);
+  }
+
+  [["shares", shares], ["avg", avg], ["after", after]].forEach(([k, el]) => el.addEventListener("input", () => {
+    const c = clean(el.value);
+    if (c !== el.value) el.value = c;
+    st[k] = c; hideSample(); calc();
+  }));
+
+  $("chips").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const a = num(st.avg);
+    if (a <= 0) { avg.focus(); return; }
+    st.after = after.value = trim4(a * (1 + Number(b.dataset.p) / 100));
+    hideSample(); calc();
+  });
+
+  box.addEventListener("input", (e) => {
+    const el = e.target, bt = el.closest(".bt");
+    if (!bt || !el.dataset.k) return;
+    const c = clean(el.value);
+    if (c !== el.value) el.value = c;
+    st.batches[+bt.dataset.i][el.dataset.k] = c;
+    hideSample(); calc();
+  });
+
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-act]"), bt = e.target.closest(".bt");
+    if (!b || !bt) return;
+    const i = +bt.dataset.i, S = num(st.shares), act = b.dataset.act;
+    if (act === "rm") { st.batches.splice(i, 1); renderBatches(); hideSample(); calc(); return; }
+    let sh = 0;
+    if (act === "pct") sh = S * Number(b.dataset.v) / 100;
+    else {
+      const others = st.batches.reduce((t, x, j) => (j === i ? t : t + batchShares(x, S)), 0);
+      sh = Math.max(0, S - others);
+    }
+    const q = st.mode === "pct" ? (S > 0 ? sh / S * 100 : 0) : sh;
+    st.batches[i].q = $(`q${i}`).value = trim4(q);
+    hideSample(); calc();
+  });
+
+  $("add").addEventListener("click", () => {
+    if (st.batches.length >= MAX) return;
+    st.batches.push({ q: "", p: "" });
+    renderBatches(); hideSample(); calc();
+    $(`q${st.batches.length - 1}`).focus();
+  });
+
+  const setMode = (m) => {
+    if (st.mode === m) return;
+    const S = num(st.shares);
+    st.batches.forEach((b) => {
+      if (b.q.trim() === "") return;
+      const v = num(b.q);
+      b.q = trim4(m === "sh" ? S * v / 100 : S > 0 ? v / S * 100 : 0);
+    });
+    st.mode = m;
+    renderBatches(); calc();
+  };
+  $("mPct").addEventListener("click", () => setMode("pct"));
+  $("mSh").addEventListener("click", () => setMode("sh"));
+
+  $("btnSample").addEventListener("click", () => load(JSON.parse(JSON.stringify(SAMPLE)), true));
+
+  $("reset").addEventListener("click", () => {
+    load({ mode: st.mode, batches: [] }, false);
+    shares.focus();
+  });
+
+  $("copy").addEventListener("click", async () => {
+    const x = last;
+    const text = [
+      "حاسبة أرباح الأسهم",
+      `عدد الأسهم: ${fsh(x.S)}`,
+      `متوسط الشراء: ${usd(x.A, false, 4)} (${sar(x.A * R, false, 4)})`,
+      `السعر بعد الارتفاع: ${usd(x.P, false, 4)} (${sar(x.P * R, false, 4)})`,
+      `${x.loss ? "الخسارة" : "الأرباح"}: ${sar(x.g * R, true)} (${usd(x.g, true)})`,
+      `${x.loss ? "القيمة بعد الخسارة" : "التكلفة مع الربح"}: ${sar(x.value * R)} (${usd(x.value)})`,
+      "",
+      "البيع على دفعات:",
+      `${x.real < 0 ? "الخسارة المحققة" : "الربح المحقق"}: ${sar(x.real * R, true)} (${usd(x.real, true)})`,
+      `المبلغ اللي يرجع: ${sar(x.back * R)} (${usd(x.back)})`,
+      `رجع من رأس المال: ${x.cost > 0 ? x.rec.toFixed(1) + "%" : "—"}`,
+      `الأسهم الباقية: ${fsh(+x.rem.toFixed(4))} سهم`,
+    ].join("\n");
+    try { await navigator.clipboard.writeText(text); $("msg").textContent = "تم النسخ"; }
+    catch (e) { $("msg").textContent = "ما قدرت أنسخ، جرّب مرة ثانية"; }
+    setTimeout(() => { $("msg").textContent = ""; }, 2500);
+  });
+
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
