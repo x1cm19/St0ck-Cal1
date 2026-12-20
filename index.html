@@ -92,17 +92,17 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
       <div class="form-row-2">
         <div class="field">
           <label for="shares">عدد الأسهم التي أملكها</label>
-          <div class="input-wrap"><input id="shares" inputmode="decimal" autocomplete="off" placeholder="0" value="100"><span class="input-unit">سهم</span></div>
+          <div class="input-wrap"><input id="shares" inputmode="decimal" autocomplete="off"><span class="input-unit">سهم</span></div>
         </div>
         <div class="field">
           <label for="avg">متوسط سعر شرائي للسهم</label>
-          <div class="input-wrap"><input id="avg" inputmode="decimal" autocomplete="off" placeholder="0.00" value="48.50"><span class="input-unit">USD</span></div>
+          <div class="input-wrap"><input id="avg" inputmode="decimal" autocomplete="off"><span class="input-unit">USD</span></div>
           <div class="sub-hint"><span>بالريال:</span><span class="n" id="hAvg"></span></div>
         </div>
       </div>
       <div class="field">
         <label for="after">سعر السهم بعد الارتفاع</label>
-        <div class="input-wrap"><input id="after" inputmode="decimal" autocomplete="off" placeholder="0.00" value="62"><span class="input-unit">USD</span></div>
+        <div class="input-wrap"><input id="after" inputmode="decimal" autocomplete="off"><span class="input-unit">USD</span></div>
         <div class="sub-hint"><span>بالريال:</span><span class="n" id="hAfter"></span></div>
       </div>
       <div class="field">
@@ -116,7 +116,7 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
         </div>
       </div>
     </div>
-    <p class="sample" id="sample">الأرقام الحالية مثال، اكتب أرقامك مكانها.</p>
+    <p class="sample" id="sample" hidden>الأرقام الحالية مثال، اكتب أرقامك مكانها.</p>
   </section>
 
   <style>
@@ -280,7 +280,7 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
 
 <script>
 {
-  const R = 3.75, KEY = "stockProfit.v2", OLD = "stockProfit.v1", MAX = 8;
+  const R = 3.75, MAX = 8;
   const SAMPLE = { shares: "100", avg: "48.50", after: "62", mode: "pct", batches: [{ q: "20", p: "" }, { q: "30", p: "70" }] };
   const $ = (id) => document.getElementById(id);
   const shares = $("shares"), avg = $("avg"), after = $("after"), box = $("batches");
@@ -320,7 +320,6 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
   }
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
     window.claude?.hot?.snapshot?.(() => ({ st }));
   }
 
@@ -333,7 +332,7 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
         <div class="bh"><b>الدفعة ${i + 1}</b>${n > 1 ? `<button type="button" class="rm" data-act="rm">حذف</button>` : ""}</div>
         <div class="form-row-2">
           <div class="field"><label for="q${i}">${pct ? "نسبة البيع من أسهمك" : "عدد الأسهم للبيع"}</label>
-            <div class="input-wrap"><input id="q${i}" data-k="q" inputmode="decimal" autocomplete="off" placeholder="0"><span class="input-unit">${pct ? "%" : "سهم"}</span></div></div>
+            <div class="input-wrap"><input id="q${i}" data-k="q" inputmode="decimal" autocomplete="off"><span class="input-unit">${pct ? "%" : "سهم"}</span></div></div>
           <div class="field"><label for="p${i}">سعر البيع</label>
             <div class="input-wrap"><input id="p${i}" data-k="p" inputmode="decimal" autocomplete="off"><span class="input-unit">USD</span></div></div>
         </div>
@@ -397,7 +396,7 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
       sold += sh; real += pr; back += sh * price;
       rows.push({ i, sh, pr });
       const pi = $(`p${i}`);
-      if (pi) pi.placeholder = st.after ? clean(st.after) : "0.00";
+      if (pi) pi.placeholder = st.after ? clean(st.after) : "";
       const o = $(`o${i}`);
       if (o) line(o, [[fsh(sh)], " سهم بسعر ", [usd(price, false, 4)]]);
     });
@@ -423,7 +422,7 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
     else hint.textContent = "حتى لو بعت الباقي بسعر اليوم ما يرجع رأس مالك كامل.";
 
     $("remSh").textContent = fsh(+rem.toFixed(4));
-    $("remOf").textContent = `من أصل ${fsh(S)} سهم`;
+    $("remOf").textContent = S > 0 ? `من أصل ${fsh(S)} سهم` : "";
     $("remSar").textContent = sar(rem * P * R);
     $("remUsd").textContent = usd(rem * P);
     const ug = rem * (P - A);
@@ -455,11 +454,10 @@ label,.flabel{font-size:.88rem;font-weight:500;color:var(--text-secondary)}
   }
 
   function start(data) {
-    let s = data && data.st, sample = false;
-    if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} }
-    if (!s) { try { const o = JSON.parse(localStorage.getItem(OLD) || "null"); if (o && typeof o === "object") s = { ...o, mode: "pct", batches: [{ q: "20", p: "" }] }; } catch (e) {} }
-    if (!s || typeof s !== "object") { s = JSON.parse(JSON.stringify(SAMPLE)); sample = true; }
-    load(s, sample);
+    // تفتح الصفحة فاضية دائماً؛ الأرقام ترجع فقط لو تحدّثت الصفحة وأنت تكتب
+    try { localStorage.removeItem("stockProfit.v2"); localStorage.removeItem("stockProfit.v1"); } catch (e) {}
+    const s = data && data.st && typeof data.st === "object" ? data.st : { mode: "pct", batches: [] };
+    load(s, false);
   }
 
   [["shares", shares], ["avg", avg], ["after", after]].forEach(([k, el]) => el.addEventListener("input", () => {
